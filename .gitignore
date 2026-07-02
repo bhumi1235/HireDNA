@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node
+frontend/node_modules/
+frontend/.next/
+
+# Model cache
+backend/faiss_index/
+*.index
+
+# Outputs (don't commit ranked CSVs)
+outputs/submission.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large Challenge Datasets
+India_runs_data_and_ai_challenge/
+

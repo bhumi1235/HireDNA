@@ -1,0 +1,52 @@
+# Redrob Hackathon — Submission Metadata
+team_name: "HireDNA Team"
+
+primary_contact:
+  name: "Bhumika Saxena"
+  email: "bhumikasaxena4590@gmail.com"
+  phone: "+91-9170340834"
+
+team_members:
+  - name: "Bhumika Saxena"
+    email: "bhumikasaxena4590@gmail.com"
+    role: "AI Engineer"
+
+github_repo: "https://github.com/bhumi1235/HireDNA"
+
+sandbox_link: "Provided via self-contained Dockerfile in repo root."
+
+reproduce_command: "python backend/rank.py --candidates ./India_runs_data_and_ai_challenge/candidates.jsonl --out ./outputs/submission.csv"
+
+compute:
+  platform: "Standard x86/ARM CPU"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Linux / Windows / macOS"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+  - "Gemini"
+
+ai_usage_summary: |
+  Used LLMs exclusively as pair-programming assistants to refine the scoring architecture, implement the Next.js recruiter dashboard, write data validation scripts (like the honeypot filter), and format code. The final ranking step is fully deterministic, rule-based, and runs entirely locally without any network calls.
+
+methodology_summary: |
+  HireDNA uses a multi-layered hybrid architecture for high precision at scale.
+  1. **Eligibility Filter**: Removes completely inactive/unverified candidates (drops ~10%).
+  2. **Honeypot Filter**: Explicitly filters structurally impossible resumes (e.g., claiming expert skills with 0 experience, or working at 2023 startups in 2018).
+  3. **Structured Pre-Scoring**: Evaluates the remaining pool purely on heuristics (career trajectory, role fit, product-company experience) to select the top 700.
+  4. **Semantic Re-Ranking (FAISS)**: The top 700 undergo all-MiniLM-L6-v2 embedding against the JD to select the final 200.
+  5. **Final Composite**: Combines heuristic signals, semantic similarity, and behavioral multipliers into a single deterministic score.
+  The pipeline executes entirely on CPU, offline, in ~2 minutes for 100K records.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true

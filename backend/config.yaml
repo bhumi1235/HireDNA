@@ -1,0 +1,135 @@
+# HireDNA Scoring Configuration
+# All weights are configurable here — no magic numbers in code.
+
+scoring:
+  # Base score weights (must sum to 1.0)
+  # Used when Gemini reranking is NOT available
+  no_gemini:
+    semantic:       0.35  # FAISS embedding cosine similarity
+    title_career:   0.25  # Career trajectory + role fit (anti-keyword-stuffer)
+    skills:         0.22  # AI-relevant skill depth + assessment scores
+    experience:     0.18  # Years + product company experience
+
+  # Behavioral multiplier (applied after base composite)
+  # Range: 0.40 - 1.10
+  behavioral:
+    recency:        0.30  # days since last_active_date
+    open_to_work:   0.20  # open_to_work_flag
+    response_rate:  0.20  # recruiter_response_rate
+    response_time:  0.10  # avg_response_time_hours
+    interview_rate: 0.10  # interview_completion_rate
+    notice_period:  0.05  # notice_period_days
+    completeness:   0.05  # profile_completeness_score
+
+pipeline:
+  embedding_model: "all-MiniLM-L6-v2"   # local, no network needed
+  pre_scoring_top_k: 700   # Fast structured scoring → top-700 for FAISS (faster embed ~35s vs 95s)
+  semantic_top_k:  500   # FAISS retrieval: top-K from pre-scored pool
+  scoring_top_k:   200   # Final structured scoring: from top-K semantic
+  final_output:    100   # Submission requires exactly 100
+
+  # Eligibility pre-filter (applied before all scoring)
+  apply_eligibility_filter: true
+
+# JD-specific: Senior AI Engineer @ Redrob AI
+jd:
+  # Hard disqualifiers (penalized, not excluded — safer for ranking)
+  consulting_companies:
+    - "tcs"
+    - "infosys"
+    - "wipro"
+    - "accenture"
+    - "cognizant"
+    - "capgemini"
+    - "hcl"
+    - "tech mahindra"
+    - "mphasis"
+    - "hexaware"
+
+  # AI/ML titles that signal genuine fit
+  ai_titles:
+    - "ml engineer"
+    - "machine learning engineer"
+    - "ai engineer"
+    - "data scientist"
+    - "research scientist"
+    - "nlp engineer"
+    - "applied scientist"
+    - "search engineer"
+    - "ranking engineer"
+    - "recommendation engineer"
+    - "backend engineer"
+    - "software engineer"
+    - "data engineer"
+    - "research engineer"
+    - "applied ml"
+
+  # Titles that signal poor fit (JD explicitly mentions keyword-stuffer trap)
+  non_ai_titles:
+    - "marketing manager"
+    - "hr manager"
+    - "human resources"
+    - "operations manager"
+    - "accountant"
+    - "content writer"
+    - "graphic designer"
+    - "customer support"
+    - "sales executive"
+    - "civil engineer"
+    - "mechanical engineer"
+    - "project manager"
+    - "business analyst"
+
+  # AI core skills for this role (semantic matching applied)
+  ai_core_skills:
+    must_have:
+      - "sentence-transformers"
+      - "embeddings"
+      - "semantic search"
+      - "faiss"
+      - "pinecone"
+      - "milvus"
+      - "weaviate"
+      - "qdrant"
+      - "opensearch"
+      - "elasticsearch"
+      - "rag"
+      - "retrieval"
+      - "information retrieval"
+      - "hybrid search"
+      - "bm25"
+      - "ranking"
+      - "reranking"
+      - "ndcg"
+      - "python"
+      - "recommendation"
+    nice_to_have:
+      - "fine-tuning"
+      - "lora"
+      - "qlora"
+      - "peft"
+      - "transformers"
+      - "pytorch"
+      - "tensorflow"
+      - "nlp"
+      - "natural language processing"
+      - "bert"
+      - "llm"
+      - "xgboost"
+      - "learning to rank"
+      - "a/b testing"
+      - "scikit-learn"
+      - "mlflow"
+      - "weights & biases"
+      - "distributed systems"
+      - "kubernetes"
+      - "docker"
+
+  experience:
+    ideal_min_years: 5
+    ideal_max_years: 9
+    sweet_spot_years: 7  # peak score here
+
+  location:
+    preferred_countries: ["India"]
+    preferred_cities: ["noida", "pune", "hyderabad", "mumbai", "delhi", "bengaluru", "bangalore"]
